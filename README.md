@@ -115,7 +115,7 @@ retailiq/
 ## Setup
 
 ```bash
-git clone https://github.com/bidya108/Retail-IQ.git
+git clone https://github.com/Sahildas2003/Retail-IQ.git
 cd Retail-IQ
 
 python3 -m venv venv
@@ -166,4 +166,4 @@ curl -X POST https://retail-iq.onrender.com/ask \
 
 ## Author
 
-**Bidya Bharati Panda**  
+**Sahil Das**  
