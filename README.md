@@ -139,6 +139,11 @@ uvicorn api.main:app --reload --port 8000
 # Run frontend
 cd frontend && npm install && npm run dev
 ```
+## Live Demo
+
+**Frontend:** https://retail-iq-eta.vercel.app  
+**API:** https://retail-iq.onrender.com  
+**API Docs:** https://retail-iq.onrender.com/docs
 
 ---
 
