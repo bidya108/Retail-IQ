@@ -138,6 +138,8 @@ POST /ask
 ---
 
 ## Project Structure
+
+```
 retailiq/
 ├── data/           # Dataset loading scripts
 ├── dbt/            # dbt models — staging + marts
@@ -148,8 +150,7 @@ retailiq/
 ├── agent/          # LangGraph AI copilot
 ├── api/            # FastAPI backend
 └── tests/          # Unit tests
-
----
+```
 
 ## Setup
 
