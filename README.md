@@ -198,7 +198,6 @@ Response:
   "sql_used": "SELECT customer_state, SUM(total_revenue) FROM fct_orders GROUP BY customer_state ORDER BY 2 DESC LIMIT 5"
 }
 ```
-
 ---
 
 ## Target Industry
