@@ -98,6 +98,8 @@ Built on 1.5 million rows of real Brazilian e-commerce data.
 ---
 
 ## Project Structure
+
+```
 retailiq/
 ├── data/           — Dataset loading scripts
 ├── dbt/            — dbt models, staging + marts
@@ -109,8 +111,7 @@ retailiq/
 ├── api/            — FastAPI backend
 ├── frontend/       — Next.js chat UI + inventory
 └── tests/          — Unit tests (6/6 passing)
-
----
+```
 
 ## Setup
 
