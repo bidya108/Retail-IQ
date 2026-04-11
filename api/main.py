@@ -30,7 +30,8 @@ llm = ChatGroq(
     temperature=0
 )
 
-engine = create_engine('postgresql://retailiq:retailiq123@localhost:5432/retailiq')
+DATABASE_URL = os.getenv("DATABASE_URL", "postgresql://retailiq:retailiq123@localhost:5432/retailiq")
+engine = create_engine(DATABASE_URL)
 
 POLICIES = {
     "return": "Electronics: 15-day return. General: 30-day return in original condition. Food: no returns.",
