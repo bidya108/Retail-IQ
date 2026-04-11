@@ -21,33 +21,31 @@ RetailIQ ingests 1.5 million rows of real Brazilian e-commerce data, transforms 
 ---
 
 ## Architecture
-Raw Data (9 CSV files, 1.5M rows)
-↓
-PostgreSQL + pgvector (SQL Warehouse)
-↓
-dbt (Star Schema — staging → marts)
-↓
-┌─────────────────────────────────┐
-│         AI Intelligence         │
-│  ┌──────────┐  ┌─────────────┐ │
-│  │ RAG Engine│  │  ML Models  │ │
-│  │ LangChain │  │  XGBoost    │ │
-│  │ pgvector  │  │  MLflow     │ │
-│  └──────────┘  └─────────────┘ │
-│  ┌──────────────────────────┐  │
-│  │   LangGraph AI Copilot   │  │
-│  │   Routes SQL vs Policy   │  │
-│  └──────────────────────────┘  │
-│  ┌──────────────────────────┐  │
-│  │  Multimodal Analyzer     │  │
-│  │  Product Image + SQL     │  │
-│  └──────────────────────────┘  │
-└─────────────────────────────────┘
-↓
-FastAPI REST API
-(/ask  /stats  /health)
 
----
+```
+Raw CSV Data (1.5M rows)
+         ↓
+PostgreSQL + pgvector
+         ↓
+dbt Star Schema (staging → marts)
+         ↓
+┌─────────────────────────────────────┐
+│           AI Intelligence            │
+│                                     │
+│  RAG Engine      ML Models          │
+│  LangChain       XGBoost + MLflow   │
+│                                     │
+│  LangGraph AI Copilot               │
+│  Routes SQL vs Policy questions     │
+│                                     │
+│  Multimodal Product Analyzer        │
+│  Product descriptions + SQL data    │
+└─────────────────────────────────────┘
+         ↓
+FastAPI REST API
+GET  /health  /stats
+POST /ask
+```
 
 ## Key Features
 
