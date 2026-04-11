@@ -1,94 +1,55 @@
 # RetailIQ — Smart Retail Intelligence Platform
 
-An end-to-end AI-powered retail analytics platform built with SQL, RAG, multimodal AI, and machine learning. Designed to help retail managers make data-driven decisions through natural language queries, automated insights, and predictive analytics.
+> An end-to-end AI-powered retail analytics platform built with SQL, RAG, multimodal AI, and machine learning.
+
 ---
 
 ## Live Demo
 
-Ask the AI anything about retail performance:
-- "What are our top 5 states by revenue?"
-- "Which product category makes the most money?"
-- "What is our return policy for electronics?"
-- "How many orders were cancelled?"
+**API:** https://retail-iq.onrender.com  
+**Chat UI:** localhost:3000 (run locally)  
+**Inventory:** localhost:3000/inventory (run locally)
 
 ---
 
-## What This Project Does
+## Overview
 
-RetailIQ ingests 1.5 million rows of real Brazilian e-commerce data, transforms it into a SQL data warehouse, runs machine learning models on top, and serves everything through an AI copilot that answers business questions in plain English — pulling from both live SQL data and policy documents simultaneously.
+RetailIQ is a production-grade retail intelligence platform that lets retail managers ask questions in plain English and get instant, data-backed answers — powered by live SQL queries, RAG document retrieval, and predictive ML models.
+
+Built on 1.5 million rows of real Brazilian e-commerce data.
 
 ---
 
-## Architecture
+## Features
 
-```
-Raw CSV Data (1.5M rows)
-         ↓
-PostgreSQL + pgvector
-         ↓
-dbt Star Schema (staging → marts)
-         ↓
-┌─────────────────────────────────────┐
-│           AI Intelligence           │
-│                                     │
-│  RAG Engine      ML Models          │
-│  LangChain       XGBoost + MLflow   │
-│                                     │
-│  LangGraph AI Copilot               │
-│  Routes SQL vs Policy questions     │
-│                                     │
-│  Multimodal Product Analyzer        │
-│  Product descriptions + SQL data    │
-└─────────────────────────────────────┘
-         ↓
-FastAPI REST API
-GET  /health  /stats
-POST /ask
-```
+### AI Chat Analytics
+- Ask any question about sales, revenue, customers, or delivery in plain English
+- System automatically generates SQL, runs it, and returns a cited answer
+- Collapsible SQL view shows the generated query
+- Category badges show whether answer came from SQL or policy documents
 
-## Key Features
-
-### SQL Data Warehouse
-- 9 tables, 1.5 million rows of real retail data
-- Star schema built with dbt — staging, intermediate, and mart layers
-- Fact table joining orders, customers, products, and payments
-- Data quality checks with dbt tests
-
-### Exploratory Data Analysis
-- Sales by state — SP leads with R$5.9M revenue
-- Monthly revenue trend across 2016–2018
-- Delivery time distribution analysis
-- RFM customer segmentation — 24,107 Champions identified
+### Inventory Management
+- Full CRUD inventory system — add, update, delete products
+- Real-time stock status — In Stock, Low Stock, Out of Stock
+- Live KPI cards — total products, units, value, stock alerts
+- Search and filter by category and status
+- Low stock alerts with animated indicators
 
 ### Machine Learning
 - XGBoost customer churn prediction model
 - AUC-ROC score of 0.856
-- Features: order frequency, freight ratio, delivery count
-- All experiments tracked with MLflow
+- Trained on 99,441 customer records
+- MLflow experiment tracking
 
 ### RAG Engine
-- Ingests retail policy documents and product catalogues
-- Hybrid retrieval — semantic search + keyword matching
-- Answers questions with citations from source documents
-- Fuses document answers with live SQL data
+- Ingests retail policy documents
+- Hybrid retrieval — semantic + keyword search
+- Answers policy questions with source citations
 
 ### Multimodal Product Analyzer
-- Accepts product descriptions and images as input
-- Extracts structured product attributes using AI
-- Cross-references extracted data against SQL inventory
+- Analyzes product descriptions using AI
+- Cross-references with SQL inventory data
 - Generates business insights with data citations
-
-### AI Retail Copilot
-- Natural language interface for retail managers
-- Automatically routes questions to SQL or policy documents
-- Generates SQL queries from plain English
-- Returns cited, data-backed answers
-
-### REST API
-- `GET /` — API info
-- `GET /health` — health check
-- `GET /stats` — live platform KPIs
-- `POST /ask` — ask any retail question in plain English
 
 ---
 
@@ -97,27 +58,28 @@ POST /ask
 | Layer | Technology |
 |---|---|
 | Database | PostgreSQL + pgvector |
+| Cloud DB | Supabase |
 | Data transformation | dbt |
 | Machine learning | XGBoost, scikit-learn |
 | Experiment tracking | MLflow |
 | LLM | Groq — Llama 3.3 70B |
 | Vision AI | Google Gemini Flash |
 | RAG | LangChain + ChromaDB |
-| Agent | LangGraph |
 | Embeddings | sentence-transformers |
 | API | FastAPI |
+| Frontend | Next.js + Tailwind CSS |
 | Containerisation | Docker |
-| Language | Python 3.11 |
+| Deployment | Render + Vercel |
+| Language | Python 3.11 + TypeScript |
 
 ---
 
 ## Dataset
 
-**Olist Brazilian E-Commerce Dataset** (Kaggle)
+**Olist Brazilian E-Commerce Dataset**
 - 99,441 orders
 - 1.5 million total rows across 9 tables
-- Real anonymised transaction data from 2016–2018
-- Covers customers, orders, products, sellers, payments, reviews
+- Real anonymised transaction data 2016–2018
 
 ---
 
@@ -130,39 +92,34 @@ POST /ask
 | Average order value | R$160.58 |
 | States covered | 27 |
 | Churn model AUC | 0.856 |
-| Customers analysed | 99,441 |
 | Champion customers | 24,107 |
 | Peak revenue month | November 2017 — R$1.17M |
 
 ---
 
 ## Project Structure
-
-```
 retailiq/
-├── data/           # Dataset loading scripts
-├── dbt/            # dbt models — staging + marts
-├── notebooks/      # EDA Jupyter notebooks + charts
-├── ml/             # ML model training + MLflow
-├── rag/            # RAG engine + document store
-├── multimodal/     # Product image analyzer
-├── agent/          # LangGraph AI copilot
-├── api/            # FastAPI backend
-└── tests/          # Unit tests
-```
+├── data/           — Dataset loading scripts
+├── dbt/            — dbt models, staging + marts
+├── notebooks/      — EDA Jupyter notebooks + charts
+├── ml/             — ML model training + MLflow
+├── rag/            — RAG engine + document store
+├── multimodal/     — Product analyzer
+├── agent/          — LangGraph AI copilot
+├── api/            — FastAPI backend
+├── frontend/       — Next.js chat UI + inventory
+└── tests/          — Unit tests (6/6 passing)
+
+---
 
 ## Setup
 
 ```bash
-# Clone the repo
-git clone https://github.com/Sahildas2003/retailiq.git
-cd retailiq
+git clone https://github.com/bidya108/Retail-IQ.git
+cd Retail-IQ
 
-# Create virtual environment
 python3 -m venv venv
 source venv/bin/activate
-
-# Install dependencies
 pip install -r requirements.txt
 
 # Start PostgreSQL
@@ -172,41 +129,41 @@ docker run -d --name retailiq-db \
   -e POSTGRES_DB=retailiq \
   -p 5432:5432 pgvector/pgvector:pg16
 
-# Add your API keys to .env
+# Add API keys to .env
 cp .env.example .env
 
-# Run the API
+# Run backend
 uvicorn api.main:app --reload --port 8000
+
+# Run frontend
+cd frontend && npm install && npm run dev
 ```
 
 ---
 
-## API Example
+## API Endpoints
 
 ```bash
-curl -X POST http://localhost:8000/ask \
+GET  /health         — Health check
+GET  /stats          — Live KPI summary
+POST /ask            — Ask any retail question
+GET  /inventory      — Get all inventory
+POST /inventory      — Add new product
+PUT  /inventory/{sku} — Update stock
+DELETE /inventory/{sku} — Delete product
+GET  /inventory/stats/summary — Inventory KPIs
+```
+
+### Example
+
+```bash
+curl -X POST https://retail-iq.onrender.com/ask \
   -H "Content-Type: application/json" \
   -d '{"question": "What are our top 5 states by revenue?"}'
 ```
 
-Response:
-```json
-{
-  "question": "What are our top 5 states by revenue?",
-  "answer": "The top 5 states by revenue are SP (R$5.9M), RJ (R$2.1M), MG (R$1.8M), RS (R$885K), PR (R$800K)",
-  "category": "sql",
-  "sql_used": "SELECT customer_state, SUM(total_revenue) FROM fct_orders GROUP BY customer_state ORDER BY 2 DESC LIMIT 5"
-}
-```
 ---
 
-## Target Industry
-
-This project is built for enterprise retail companies and consulting firms delivering retail analytics projects for Indian and foreign clients.
-
-Skills demonstrated: SQL engineering, dbt, ML engineering, LLM integration, RAG, multimodal AI, REST API development, Docker, data analysis, business intelligence.
-
----
 ## Author
 
-Built by Sahil Das — Data Science & AI Engineering
+**Bidya Bharati Panda**  
