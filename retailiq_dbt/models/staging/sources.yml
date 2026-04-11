@@ -1,0 +1,13 @@
+version: 2
+
+sources:
+  - name: retailiq
+    database: retailiq
+    schema: public
+    tables:
+      - name: orders
+      - name: customers
+      - name: order_items
+      - name: order_payments
+      - name: products
+      - name: sellers

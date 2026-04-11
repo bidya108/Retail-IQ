@@ -1,0 +1,31 @@
+[0m16:18:12.202907 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1074cb910>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10a4178d0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10a420e90>]}
+
+
+============================== 16:18:12.205078 | 7bc24666-0fe3-46fc-86fb-a817762b1b5e ==============================
+[0m16:18:12.205078 [info ] [MainThread]: Running with dbt=1.11.8
+[0m16:18:12.205306 [debug] [MainThread]: running dbt with arguments {'use_experimental_parser': 'False', 'quiet': 'False', 'no_print': 'None', 'use_colors': 'True', 'write_json': 'True', 'introspect': 'True', 'profiles_dir': '/Users/bidya/.dbt', 'version_check': 'True', 'send_anonymous_usage_stats': 'True', 'invocation_command': 'dbt init retailiq_dbt', 'cache_selected_only': 'False', 'empty': 'None', 'target_path': 'None', 'partial_parse': 'True', 'fail_fast': 'False', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'indirect_selection': 'eager', 'debug': 'False', 'log_format': 'default', 'log_cache_events': 'False', 'log_path': 'logs', 'printer_width': '80', 'static_parser': 'True', 'warn_error': 'None'}
+[0m16:18:12.211120 [info ] [MainThread]: Creating dbt configuration folder at /Users/bidya/.dbt
+[0m16:18:12.211807 [debug] [MainThread]: Starter project path: /Users/bidya/.pyenv/versions/3.11.9/lib/python3.11/site-packages/dbt/include/starter_project
+[0m16:18:12.214834 [info ] [MainThread]: 
+Your new dbt project "retailiq_dbt" was created!
+
+For more information on how to configure the profiles.yml file,
+please consult the dbt documentation here:
+
+  https://docs.getdbt.com/docs/configure-your-profile
+
+One more thing:
+
+Need help? Don't hesitate to reach out to us via GitHub issues or on Slack:
+
+  https://community.getdbt.com/
+
+Happy modeling!
+
+[0m16:18:12.215009 [info ] [MainThread]: Setting up your profile.
+[0m16:19:07.961176 [info ] [MainThread]: Profile retailiq_dbt written to /Users/bidya/.dbt/profiles.yml using target's profile_template.yml and your supplied values. Run 'dbt debug' to validate the connection.
+[0m16:19:08.440963 [debug] [MainThread]: Resource report: {"command_name": "init", "command_success": true, "command_wall_clock_time": 56.2674, "process_in_blocks": "0", "process_kernel_time": 0.099947, "process_mem_max_rss": "118898688", "process_out_blocks": "0", "process_user_time": 0.484587}
+[0m16:19:08.441853 [debug] [MainThread]: Command `dbt init` succeeded at 16:19:08.441731 after 56.27 seconds
+[0m16:19:08.442252 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10a420610>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1010b1190>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1010b1050>]}
+[0m16:19:08.442640 [debug] [MainThread]: Flushing usage events
+[0m16:19:09.999805 [debug] [MainThread]: An error was encountered while trying to flush usage events
