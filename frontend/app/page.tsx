@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useRef, useEffect } from 'react'
 
 interface Message {
   role: 'user' | 'assistant'
@@ -27,6 +27,15 @@ export default function Home() {
   const [loading, setLoading] = useState(false)
   const [stats, setStats] = useState<Stats | null>(null)
   const [statsLoading, setStatsLoading] = useState(false)
+  const messagesEndRef = useRef<HTMLDivElement>(null)
+
+  const scrollToBottom = () => {
+    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' })
+  }
+
+  useEffect(() => {
+    scrollToBottom()
+  }, [messages, loading])
 
   const fetchStats = async () => {
     setStatsLoading(true)
@@ -80,10 +89,10 @@ export default function Home() {
   ]
 
   return (
-    <div className="min-h-screen bg-gray-950 text-white flex flex-col">
-      
-      {/* Header */}
-      <header className="border-b border-gray-800 px-6 py-4 flex items-center justify-between">
+    <div className="h-screen bg-gray-950 text-white flex flex-col overflow-hidden">
+
+      {/* Fixed Header */}
+      <header className="flex-shrink-0 border-b border-gray-800 px-6 py-4 flex items-center justify-between bg-gray-950 z-10">
         <div className="flex items-center gap-3">
           <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center font-bold text-sm">R</div>
           <div>
@@ -99,9 +108,9 @@ export default function Home() {
         </button>
       </header>
 
-      {/* Stats bar */}
+      {/* Fixed Stats bar */}
       {stats && (
-        <div className="grid grid-cols-4 gap-4 px-6 py-4 border-b border-gray-800 bg-gray-900">
+        <div className="flex-shrink-0 grid grid-cols-4 gap-4 px-6 py-4 border-b border-gray-800 bg-gray-900 z-10">
           <div className="text-center">
             <div className="text-2xl font-bold text-blue-400">{stats.total_orders.toLocaleString()}</div>
             <div className="text-xs text-gray-400 mt-1">Total Orders</div>
@@ -121,7 +130,7 @@ export default function Home() {
         </div>
       )}
 
-      {/* Chat area */}
+      {/* Scrollable chat area */}
       <div className="flex-1 overflow-y-auto px-6 py-6 space-y-6 max-w-4xl mx-auto w-full">
         {messages.map((msg, i) => (
           <div key={i} className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
@@ -148,7 +157,7 @@ export default function Home() {
               }`}>
                 <p className="text-sm leading-relaxed whitespace-pre-wrap">{msg.content}</p>
               </div>
-              {msg.sql && (
+              {msg.sql && msg.sql.length > 0 && (
                 <div className="mt-2 bg-gray-900 border border-gray-700 rounded-lg p-3">
                   <p className="text-xs text-gray-500 mb-1">Generated SQL</p>
                   <code className="text-xs text-green-400 font-mono">{msg.sql}</code>
@@ -169,11 +178,14 @@ export default function Home() {
             </div>
           </div>
         )}
+
+        {/* Auto scroll anchor */}
+        <div ref={messagesEndRef} />
       </div>
 
       {/* Suggestions */}
       {messages.length === 1 && (
-        <div className="px-6 pb-4 max-w-4xl mx-auto w-full">
+        <div className="flex-shrink-0 px-6 pb-4 max-w-4xl mx-auto w-full">
           <p className="text-xs text-gray-500 mb-3">Try asking:</p>
           <div className="flex flex-wrap gap-2">
             {suggestions.map((s, i) => (
@@ -189,8 +201,8 @@ export default function Home() {
         </div>
       )}
 
-      {/* Input */}
-      <div className="border-t border-gray-800 px-6 py-4">
+      {/* Fixed Input */}
+      <div className="flex-shrink-0 border-t border-gray-800 px-6 py-4 bg-gray-950">
         <div className="max-w-4xl mx-auto flex gap-3">
           <input
             type="text"
