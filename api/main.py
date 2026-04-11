@@ -47,8 +47,20 @@ class Answer(BaseModel):
     question: str
     answer: str
     category: str
-    sql_used: str = None
-    data: str = None
+    sql_used: str = ""
+    data: str = ""
+
+class InventoryItem(BaseModel):
+    product_name: str
+    category: str
+    sku: str
+    quantity: int
+    unit_price: float
+    reorder_level: int = 10
+    supplier: str = ""
+
+class InventoryUpdate(BaseModel):
+    quantity: int
 
 def classify(question: str) -> str:
     prompt = f"""Classify into one word only: sql, policy, or insight
@@ -57,17 +69,28 @@ Answer:"""
     return llm.invoke(prompt).content.strip().lower().split()[0]
 
 def run_sql(question: str):
-    prompt = f"""Write PostgreSQL query only. No markdown. No explanation.
-Table: fct_orders
-Columns: order_id, customer_id, customer_city, customer_state,
-         order_status, ordered_at, delivered_at, revenue,
-         freight, total_revenue, item_count
-Limit 10 rows.
+    prompt = f"""Write a PostgreSQL query only. No markdown. No explanation.
+
+Available tables:
+
+1. fct_orders: order_id, customer_id, customer_city, customer_state,
+   order_status, ordered_at, delivered_at, revenue, freight, total_revenue, item_count
+
+2. products: product_id, product_category_name, product_weight_g, product_length_cm
+
+3. order_items: order_id, product_id, seller_id, price, freight_value
+
+For product category questions, JOIN order_items with products like this:
+SELECT p.product_category_name, SUM(oi.price) as revenue
+FROM order_items oi JOIN products p ON oi.product_id = p.product_id
+GROUP BY p.product_category_name ORDER BY revenue DESC LIMIT 10
+
+Limit all queries to 10 rows maximum.
 Question: {question}"""
-    
+
     sql = llm.invoke(prompt).content.strip()
-    sql = sql.replace('```sql','').replace('```','').strip()
-    
+    sql = sql.replace('```sql', '').replace('```', '').strip()
+
     try:
         with engine.connect() as conn:
             df = pd.read_sql(text(sql), conn)
@@ -88,16 +111,9 @@ Data: {data}
 Answer:"""
     return llm.invoke(prompt).content.strip()
 
-# ── Routes ──
-
 @app.get("/")
 def root():
-    return {
-        "name": "RetailIQ API",
-        "version": "1.0.0",
-        "status": "running",
-        "endpoints": ["/ask", "/stats", "/health"]
-    }
+    return {"name": "RetailIQ API", "version": "1.0.0", "status": "running"}
 
 @app.get("/health")
 def health():
@@ -107,7 +123,7 @@ def health():
 def stats():
     with engine.connect() as conn:
         result = conn.execute(text("""
-            SELECT 
+            SELECT
                 COUNT(*) as total_orders,
                 ROUND(SUM(total_revenue)::numeric, 2) as total_revenue,
                 ROUND(AVG(total_revenue)::numeric, 2) as avg_order_value,
@@ -127,18 +143,18 @@ def ask(body: Question):
     question = body.question.strip()
     if not question:
         raise HTTPException(status_code=400, detail="Question cannot be empty")
-    
+
     category = classify(question)
-    sql_used: str = ""
-    data = None
-    
+    sql_used = ""
+    data = ""
+
     if category == "policy":
         data = get_policy(question)
         answer = data
     else:
         sql_used, data = run_sql(question)
         answer = get_answer(question, data)
-    
+
     return Answer(
         question=question,
         answer=answer,
@@ -146,3 +162,70 @@ def ask(body: Question):
         sql_used=sql_used,
         data=data
     )
+
+@app.get("/inventory")
+def get_inventory():
+    with engine.connect() as conn:
+        df = pd.read_sql(text("""
+            SELECT *,
+            CASE
+                WHEN quantity = 0 THEN 'out_of_stock'
+                WHEN quantity <= reorder_level THEN 'low_stock'
+                ELSE 'in_stock'
+            END as stock_status
+            FROM inventory
+            ORDER BY category, product_name
+        """), conn)
+    return df.to_dict(orient='records')
+
+@app.post("/inventory")
+def add_inventory(item: InventoryItem):
+    with engine.connect() as conn:
+        conn.execute(text("""
+            INSERT INTO inventory
+            (product_name, category, sku, quantity, unit_price, reorder_level, supplier)
+            VALUES (:product_name, :category, :sku, :quantity, :unit_price, :reorder_level, :supplier)
+        """), item.model_dump())
+        conn.commit()
+    return {"message": f"Product '{item.product_name}' added successfully"}
+
+@app.put("/inventory/{sku}")
+def update_stock(sku: str, update: InventoryUpdate):
+    with engine.connect() as conn:
+        conn.execute(text("""
+            UPDATE inventory
+            SET quantity = :quantity, last_updated = CURRENT_TIMESTAMP
+            WHERE sku = :sku
+        """), {"quantity": update.quantity, "sku": sku})
+        conn.commit()
+    return {"message": f"Stock updated for SKU {sku}"}
+
+@app.delete("/inventory/{sku}")
+def delete_inventory(sku: str):
+    with engine.connect() as conn:
+        conn.execute(text("DELETE FROM inventory WHERE sku = :sku"), {"sku": sku})
+        conn.commit()
+    return {"message": f"Product {sku} deleted"}
+
+@app.get("/inventory/stats/summary")
+def inventory_summary():
+    with engine.connect() as conn:
+        result = conn.execute(text("""
+            SELECT
+                COUNT(*) as total_products,
+                SUM(quantity) as total_units,
+                ROUND(SUM(quantity * unit_price)::numeric, 2) as total_value,
+                COUNT(CASE WHEN quantity = 0 THEN 1 END) as out_of_stock,
+                COUNT(CASE WHEN quantity <= reorder_level AND quantity > 0 THEN 1 END) as low_stock,
+                COUNT(CASE WHEN quantity > reorder_level THEN 1 END) as in_stock
+            FROM inventory
+        """))
+        row = result.fetchone()
+    return {
+        "total_products": row[0],
+        "total_units": row[1],
+        "total_value": float(row[2]),
+        "out_of_stock": row[3],
+        "low_stock": row[4],
+        "in_stock": row[5]
+    }
