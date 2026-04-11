@@ -129,7 +129,7 @@ def ask(body: Question):
         raise HTTPException(status_code=400, detail="Question cannot be empty")
     
     category = classify(question)
-    sql_used = None
+    sql_used: str = ""
     data = None
     
     if category == "policy":
