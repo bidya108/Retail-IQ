@@ -208,7 +208,6 @@ This project is built for enterprise retail companies and consulting firms deliv
 Skills demonstrated: SQL engineering, dbt, ML engineering, LLM integration, RAG, multimodal AI, REST API development, Docker, data analysis, business intelligence.
 
 ---
-
 ## Author
 
 Built by Sahil Das — Data Science & AI Engineering
