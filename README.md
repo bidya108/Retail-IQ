@@ -30,7 +30,7 @@ PostgreSQL + pgvector
 dbt Star Schema (staging → marts)
          ↓
 ┌─────────────────────────────────────┐
-│           AI Intelligence            │
+│           AI Intelligence           │
 │                                     │
 │  RAG Engine      ML Models          │
 │  LangChain       XGBoost + MLflow   │
