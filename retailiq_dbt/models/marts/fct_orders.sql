@@ -1,5 +1,5 @@
 with orders as (
-    select * from {{ ref('stg_orders') }}
+    select * from {{ source('retailiq', 'orders') }}
 ),
 customers as (
     select * from {{ ref('stg_customers') }}
@@ -21,16 +21,13 @@ final as (
         c.customer_city,
         c.customer_state,
         o.order_status,
-        o.ordered_at,
-        o.delivered_at,
+        nullif(o.order_purchase_timestamp, 'NaN')::timestamp as ordered_at,
+        nullif(o.order_delivered_customer_date, 'NaN')::timestamp as delivered_at,
+        nullif(o.order_estimated_delivery_date, 'NaN')::timestamp as estimated_delivery_at,
         oi.revenue,
         oi.freight,
         oi.total_revenue,
-        oi.item_count,
-        case
-            when o.delivered_at <= o.estimated_delivery_at then true
-            else false
-        end as delivered_on_time
+        oi.item_count
     from orders o
     left join customers c using (customer_id)
     left join order_items oi using (order_id)
