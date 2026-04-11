@@ -1,0 +1,23 @@
+artifact_path: /Users/bidya/Documents/retailiq/mlruns/1/models/m-ef7952a8360e424685bb38c01f58a14f/artifacts
+flavors:
+  python_function:
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.sklearn
+    model_path: model.pkl
+    predict_fn: predict
+    python_version: 3.11.9
+  sklearn:
+    code: null
+    pickled_model: model.pkl
+    serialization_format: cloudpickle
+    sklearn_version: 1.8.0
+    skops_trusted_types: null
+mlflow_version: 3.11.1
+model_id: m-ef7952a8360e424685bb38c01f58a14f
+model_size_bytes: 2210299
+model_uuid: m-ef7952a8360e424685bb38c01f58a14f
+prompts: null
+run_id: 1231c3ea80e5492486af07437ac6f2d8
+utc_time_created: '2026-04-11 11:21:22.140075'

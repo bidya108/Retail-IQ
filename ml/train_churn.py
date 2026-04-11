@@ -27,9 +27,13 @@ SELECT
     MIN(ordered_at) as first_order_date,
     SUM(freight) as total_freight,
     COUNT(CASE WHEN order_status = 'delivered' THEN 1 END) as delivered_orders,
-    COUNT(CASE WHEN order_status = 'cancelled' THEN 1 END) as cancelled_orders
+    COUNT(CASE WHEN order_status = 'cancelled' THEN 1 END) as cancelled_orders,
+    STDDEV(total_revenue) as revenue_stddev,
+    MAX(total_revenue) as max_order_value,
+    MIN(total_revenue) as min_order_value,
+    COUNT(DISTINCT customer_city) as cities_ordered_from
 FROM fct_orders
-GROUP BY customer_id
+GROUP BY customer_id, customer_city
 """
 
 df = pd.read_sql(query, engine)
@@ -50,9 +54,9 @@ print(f"Churned customers: {df['churned'].sum():,} ({df['churned'].mean()*100:.1
 
 # Features
 features = [
-    'total_orders', 'total_spent', 'avg_order_value',
-    'avg_items_per_order', 'customer_age_days',
-    'cancel_rate', 'freight_ratio', 'total_freight'
+    'total_freight', 'delivered_orders', 'max_order_value',
+    'avg_items_per_order', 'freight_ratio', 'total_spent',
+    'avg_order_value', 'total_orders'
 ]
 
 X = df[features].fillna(0)
@@ -71,11 +75,18 @@ mlflow.set_experiment("retailiq_churn")
 with mlflow.start_run(run_name="xgboost_churn"):
     # Train XGBoost
     model = xgb.XGBClassifier(
-        n_estimators=100,
-        max_depth=5,
-        learning_rate=0.1,
-        random_state=42,
-        eval_metric='logloss'
+    n_estimators=500,
+    max_depth=7,
+    learning_rate=0.03,
+    subsample=0.8,
+    colsample_bytree=0.7,
+    min_child_weight=5,
+    gamma=0.1,
+    reg_alpha=0.1,
+    reg_lambda=1.5,
+    scale_pos_weight=0.4,
+    random_state=42,
+    eval_metric='auc'
     )
     model.fit(X_train, y_train)
 
