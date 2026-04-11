@@ -1,7 +1,6 @@
 # RetailIQ — Smart Retail Intelligence Platform
 
 An end-to-end AI-powered retail analytics platform built with SQL, RAG, multimodal AI, and machine learning. Designed to help retail managers make data-driven decisions through natural language queries, automated insights, and predictive analytics.
-
 ---
 
 ## Live Demo
