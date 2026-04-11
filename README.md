@@ -204,7 +204,7 @@ Response:
 
 ## Target Industry
 
-This project is built for enterprise retail companies — Amazon, Tesco, Walmart, Flipkart, Myntra — and consulting firms delivering retail analytics projects for US and UK clients.
+This project is built for enterprise retail companies and consulting firms delivering retail analytics projects for Indian and foreign clients.
 
 Skills demonstrated: SQL engineering, dbt, ML engineering, LLM integration, RAG, multimodal AI, REST API development, Docker, data analysis, business intelligence.
 
