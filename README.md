@@ -4,14 +4,6 @@
 
 ---
 
-## Live Demo
-
-**API:** https://retail-iq-eta.vercel.app
-**Chat UI:** localhost:3000 (run locally)  
-**Inventory:** localhost:3000/inventory (run locally)
-
----
-
 ## Overview
 
 RetailIQ is a project retail intelligence platform that lets retail managers ask questions in plain English and get instant, data-backed answers — powered by live SQL queries, RAG document retrieval, and predictive ML models.
@@ -136,9 +128,7 @@ uvicorn api.main:app --reload --port 8000
 # Run frontend
 cd frontend && npm install && npm run dev
 ```
-## Live Demo
-
-**Frontend:** https://retail-iq-eta.vercel.app  
+ 
 **API:** https://retail-iq.onrender.com  
 **API Docs:** https://retail-iq.onrender.com/docs
 
