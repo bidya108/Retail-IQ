@@ -14,7 +14,7 @@
 
 ## Overview
 
-RetailIQ is a production-grade retail intelligence platform that lets retail managers ask questions in plain English and get instant, data-backed answers — powered by live SQL queries, RAG document retrieval, and predictive ML models.
+RetailIQ is a project retail intelligence platform that lets retail managers ask questions in plain English and get instant, data-backed answers — powered by live SQL queries, RAG document retrieval, and predictive ML models.
 
 Built on 1.5 million rows of real Brazilian e-commerce data.
 
@@ -37,7 +37,6 @@ Built on 1.5 million rows of real Brazilian e-commerce data.
 
 ### Machine Learning
 - XGBoost customer churn prediction model
-- AUC-ROC score of 0.856
 - Trained on 99,441 customer records
 - MLflow experiment tracking
 
@@ -57,7 +56,7 @@ Built on 1.5 million rows of real Brazilian e-commerce data.
 
 | Layer | Technology |
 |---|---|
-| Database | PostgreSQL + pgvector |
+| Database | PostgreSQL |
 | Cloud DB | Supabase |
 | Data transformation | dbt |
 | Machine learning | XGBoost, scikit-learn |
@@ -68,7 +67,6 @@ Built on 1.5 million rows of real Brazilian e-commerce data.
 | Embeddings | sentence-transformers |
 | API | FastAPI |
 | Frontend | Next.js + Tailwind CSS |
-| Containerisation | Docker |
 | Deployment | Render + Vercel |
 | Language | Python 3.11 + TypeScript |
 
@@ -91,7 +89,6 @@ Built on 1.5 million rows of real Brazilian e-commerce data.
 | Total revenue | R$15,843,553 |
 | Average order value | R$160.58 |
 | States covered | 27 |
-| Churn model AUC | 0.856 |
 | Champion customers | 24,107 |
 | Peak revenue month | November 2017 — R$1.17M |
 
